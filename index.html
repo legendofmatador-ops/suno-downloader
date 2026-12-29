@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Suno ダウンローダー</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+      <rect width="46" height="46" rx="14" fill="#a3f4cf"/>
+      <path d="M11 21v5m6-12v18m6-23v27m6-19v12m6-9v6" fill="none" stroke="#10251d" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h1>Suno ダウンローダー</h1>
+  </header>
+  <form>
+    <label for="song">曲のリンクまたは曲ID</label>
+    <div class="field">
+      <input id="song" type="text" inputmode="url" placeholder="https://suno.com/song/…" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button id="paste" type="button">貼り付け</button>
+    </div>
+    <button id="submit">取得</button>
+  </form>
+  <p role="status" id="status"></p>
+  <section hidden>
+    <div class="track"><img alt="" width="80" height="80"><h2></h2></div>
+    <audio controls preload="metadata"></audio>
+    <a download>ダウンロード <small>M4A</small></a>
+  </section>
+</main>
+</body>
+</html>
