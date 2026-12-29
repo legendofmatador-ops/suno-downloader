@@ -28,7 +28,8 @@ export default {
   async fetch(request) {
     if (request.method !== "GET") return reply({ error: "method" }, 405);
     try {
-      const input = new URL(request.url).searchParams.get("song")?.trim() || "";
+      const params = new URL(request.url).searchParams;
+      const input = params.get("song")?.trim() || "";
       const signal = AbortSignal.timeout(15000);
       const id = await resolveSong(input, signal);
       if (id === null) return reply({ error: "invalid" }, 400);
@@ -38,6 +39,8 @@ export default {
       if (res.status === 404 || res.status === 410) return reply({ error: "missing" }, 404);
       if (!res.ok) throw Error();
       const { title, image_url, media_urls, video_url } = await res.json();
+      // Keep the original response for cached clients. The new page needs no stream URLs.
+      if (params.get("view") === "player") return reply({ id: id.toLowerCase(), title, image_url });
       return reply({ title, image_url, media_urls, video_url });
     } catch {
       return reply({ error: "upstream" }, 502);

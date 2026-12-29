@@ -1,24 +1,53 @@
-:root { color-scheme:dark; font:16px -apple-system,BlinkMacSystemFont,sans-serif; background:#101214; color:#f5f7f6 }
+:root {
+  color-scheme:dark;
+  font:16px -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+  background:#101314;
+  color:#f4f7f6;
+  --accent:#a3f4cf;
+  --line:#353d3e;
+}
 * { box-sizing:border-box }
+[hidden],p:empty { display:none !important }
 body { margin:0 }
-main { width:min(90%,480px); margin:clamp(36px,10vh,100px) auto }
-header,.field,.track { display:flex; align-items:center; gap:14px }
-h1 { font-size:clamp(19px,5.5vw,26px); letter-spacing:-.04em }
-header { margin-bottom:26px }
-form,section { padding:20px; background:#1b1e21; border:1px solid #303438; border-radius:20px }
-label { font-size:14px; font-weight:600 }
-.field { background:#101214; border:1px solid #404549; border-radius:12px; padding-left:12px; margin:10px 0 16px; gap:0 }
-.field:focus-within { border-color:#a3f4cf }
+main { width:min(92%,496px); margin:clamp(24px,6vh,64px) auto 48px }
+header,.field,.row,h2 { display:flex; align-items:center; gap:12px }
+header { margin:0 4px 24px }
+h1 { margin:0; font-size:clamp(19px,5.6vw,25px); letter-spacing:-.04em }
+section { padding:clamp(16px,5vw,24px); background:#1a1e20; border:1px solid #2d3336; border-radius:20px }
+section + section { margin-top:16px }
+h2 { font-size:18px; margin:0 0 16px; gap:10px }
+h2 span { display:grid; place-items:center; width:26px; height:26px; color:var(--accent); background:#284039; border-radius:50%; font-size:14px }
+p { margin:8px 0 0; color:#bdc6c6; font-size:14px; line-height:1.65; overflow-wrap:anywhere }
+.field { background:#101314; border:1px solid #414a4c; border-radius:12px; padding-left:12px; gap:0 }
+.field:focus-within { border-color:var(--accent) }
 input,button,a { font:inherit; border:0; background:none; color:inherit }
-input { min-width:0; flex:1; outline:none; height:52px }
-button,a { cursor:pointer; font-weight:700; min-height:48px }
-#paste { padding:0 12px; font-size:14px; color:#a3f4cf }
-#submit,a { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; border-radius:12px; background:#a3f4cf; color:#10251d; text-decoration:none }
-button:active,a:active { opacity:.75 }
+#song { min-width:0; flex:1; outline:none; height:50px }
+button,a,.primary { cursor:pointer; font-weight:650; -webkit-tap-highlight-color:transparent }
+a,.text { color:var(--accent); font-size:14px; text-decoration:none }
+.text { min-height:44px; padding:0; flex:none }
+#paste { padding:0 12px }
+.primary,.secondary {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:48px; border-radius:12px; font-size:16px; margin-top:12px;
+}
+.secondary { border:1px solid #465052; background:#252b2e }
+.primary { background:var(--accent); color:#10251d }
+button:active,a:active,.primary:active { opacity:.75 }
 button:disabled { opacity:.55 }
-#status { color:#ffc8ac; line-height:1.6; font-size:14px }
-img { border-radius:10px; object-fit:cover }
-h2 { overflow-wrap:anywhere; font-size:19px }
-audio { display:block; width:100%; margin:20px 0 }
-small { font-size:11px; border:1px solid; border-radius:5px; padding:2px 4px }
-[hidden] { display:none !important }
+#status,#message { color:#ffcaac }
+#player iframe { display:block; width:100%; height:205px; border:0; border-radius:14px; margin-top:16px }
+.row { justify-content:space-between; flex-wrap:wrap; gap:0 12px }
+.track-actions { margin-top:12px }
+#cover { object-fit:cover; border-radius:8px }
+.track-actions a { margin-left:auto }
+.guide { margin-top:18px; padding-top:16px; border-top:1px solid var(--line) }
+.guide a { display:inline-block; font-size:15px; padding:10px 0; margin:-6px 0 }
+#manual-copy { user-select:all; -webkit-user-select:all }
+#picker { position:relative; overflow:hidden; margin-top:16px }
+#picker:focus-within { outline:2px solid white; outline-offset:3px }
+#mp3 { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+#job { margin-top:12px }
+#filename { flex:1; font-size:15px; overflow-wrap:anywhere }
+progress { display:block; width:100%; height:8px; accent-color:var(--accent) }
+#progress-text { font-variant-numeric:tabular-nums }
+audio { display:block; width:100%; margin:6px 0 18px }
